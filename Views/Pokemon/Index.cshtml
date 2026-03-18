@@ -1,0 +1,31 @@
+﻿@model List<PokemonCard>
+<h1>Nuget Pokemons</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Evoluciona</th>
+
+            <th>Pt</th>
+            <th>Tipo</th>
+            <th>Rareza</th>
+            <th>imagen</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var pokemon in Model)
+        {
+            <tr>
+                <td>@pokemon.Nombre</td>
+                <td>@pokemon.Evolucion</td>
+
+                <td>@pokemon.Pt</td>
+                <td>@pokemon.Tipo</td>
+                <td>@pokemon.Rareza</td>
+                <td><img src="@pokemon.Imagen" alt="cardimage" /></td>
+            </tr>
+        }
+    </tbody>
+
+

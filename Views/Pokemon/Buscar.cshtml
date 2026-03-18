@@ -1,0 +1,47 @@
+﻿@model List<PokemonNugetRGM.Models.PokemonCard>
+@{
+    ViewData["Title"] = "Buscar Pokémon";
+}
+
+<h1>Buscar Pokémon</h1>
+
+<form method="post" asp-action="Buscar">
+    <div class="input-group mb-3">
+        <input type="text" name="nombre" class="form-control" placeholder="Nombre del Pokémon"/>
+        <button class="btn btn-primary" type="submit">Buscar</button>
+    </div>
+</form>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Evolución</th>
+                <th>Pt</th>
+                <th>Tipo</th>
+                <th>Rareza</th>
+                <th>Imagen</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var pokemon in Model)
+        {
+            <tr>
+                <td>@pokemon.Nombre</td>
+                <td>@pokemon.Evolucion</td>
+                <td>@pokemon.Pt</td>
+                <td>@pokemon.Tipo</td>
+                <td>@pokemon.Rareza</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(pokemon.Imagen))
+                    {
+                        <img src="@pokemon.Imagen" alt="@pokemon.Nombre" style="max-width:100px;" />
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
